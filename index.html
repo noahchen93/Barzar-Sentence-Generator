@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>荒谬句子生成器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans">
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold mb-2">荒谬句子生成器</h1>
+      <p class="text-gray-600 dark:text-gray-400">生成荒谬有趣的句子，附带微型小说与点评</p>
+    </header>
+
+    <!-- 句子生成区域 -->
+    <section class="mb-8 bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="sentence-part">
+          <div class="text-sm text-gray-500 mb-1">定语</div>
+          <div id="attribute" class="bg-gray-50 dark:bg-gray-700 p-3 rounded cursor-pointer"></div>
+        </div>
+        <div class="sentence-part">
+          <div class="text-sm text-gray-500 mb-1">主语</div>
+          <div id="subject" class="bg-gray-50 dark:bg-gray-700 p-3 rounded cursor-pointer"></div>
+        </div>
+        <div class="sentence-part">
+          <div class="text-sm text-gray-500 mb-1">状语</div>
+          <div id="adverbial" class="bg-gray-50 dark:bg-gray-700 p-3 rounded cursor-pointer"></div>
+        </div>
+        <div class="sentence-part">
+          <div class="text-sm text-gray-500 mb-1">谓语</div>
+          <div id="predicate" class="bg-gray-50 dark:bg-gray-700 p-3 rounded cursor-pointer"></div>
+        </div>
+        <div class="sentence-part">
+          <div class="text-sm text-gray-500 mb-1">宾语</div>
+          <div id="object" class="bg-gray-50 dark:bg-gray-700 p-3 rounded cursor-pointer"></div>
+        </div>
+      </div>
+
+      <button id="generate" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition-colors">
+        生成句子
+      </button>
+
+      <div id="sentence" class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 text-lg"></div>
+    </section>
+
+    <!-- 微型小说区域 -->
+    <section class="mb-8 bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm">
+      <h2 class="text-xl font-bold mb-4">微型小说</h2>
+      <div id="fiction" class="prose dark:prose-invert"></div>
+    </section>
+
+    <!-- 评论区域 -->
+    <section class="mb-8 bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm">
+      <h2 class="text-xl font-bold mb-4">文学评论</h2>
+      <div id="commentary" class="prose dark:prose-invert"></div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm mt-8">
+      Built with <a href="https://flowith.net" target="_blank" class="text-indigo-600 hover:underline">Flowith Oracle</a>.
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    window.addEventListener("wheel", (e)=> {
+      if(e.ctrlKey) e.preventDefault()
+    }, { passive: false })
+  </script>
+</body>
+</html>
